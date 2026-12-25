@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>픽딜 | 오늘의 특가 모음</title>
+<meta name="description" content="픽딜(PickDeal)이 직접 골라 담은 오늘의 여행·생활 실속 특가 모음. 속초 금호설악리조트, 홈플래닛 초음파 가습기 4L.">
+<meta name="theme-color" content="#0f1e2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="픽딜 PickDeal | 오늘의 특가 모음">
+<meta property="og:description" content="오늘의 여행 · 생활 실속 특가 모음">
+<meta property="og:url" content="https://pitchlink-kr.github.io/pickdeal-links/">
+<meta property="og:image" content="https://pitchlink-kr.github.io/pickdeal-links/assets/travel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#0f1e2e;
+    --navy-soft:#1c3147;
+    --gold:#f2b33d;
+    --gold-soft:#fbe3ad;
+    --cream:#f4efe5;
+    --card:#ffffff;
+    --line:#e8e1d2;
+    --ink:#132233;
+    --muted:#5b6774;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.45;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(120% 55% at 50% 0%, #e9dfcb 0%, rgba(233,223,203,0) 60%);
+    min-height:100vh;
+  }
+  .wrap{
+    max-width:480px;
+    margin:0 auto;
+    padding:0 16px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  header{
+    max-width:480px;
+    margin:0 auto;
+    padding:calc(26px + env(safe-area-inset-top)) 20px 30px;
+    background:var(--navy);
+    color:#fff;
+    border-radius:0 0 28px 28px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(15,30,46,.22);
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    right:-70px;top:-80px;
+    width:230px;height:230px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, rgba(242,179,61,.34), rgba(242,179,61,0) 68%);
+    pointer-events:none;
+  }
+  .brand{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.14em;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+  }
+  .brand .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 4px rgba(242,179,61,.22);
+  }
+  header h1{
+    margin:10px 0 8px;
+    font-size:30px;
+    line-height:1.2;
+    font-weight:900;
+    letter-spacing:-.02em;
+  }
+  header h1 .en{color:var(--gold);font-weight:800}
+  header p{
+    margin:0;
+    font-size:15px;
+    color:#c9d4df;
+    font-weight:500;
+  }
+  .header-rule{
+    margin-top:18px;
+    height:3px;width:44px;border-radius:3px;background:var(--gold);
+  }
+
+  main{padding-top:18px}
+
+  /* Card */
+  .deal{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 8px 22px rgba(19,34,51,.08);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .deal + .deal{margin-top:16px}
+  .deal:active{transform:scale(.985);box-shadow:0 4px 12px rgba(19,34,51,.12)}
+  @media (hover:hover){
+    .deal:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(19,34,51,.14)}
+  }
+  .deal:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  .thumb{
+    position:relative;
+    aspect-ratio:16 / 10;
+    background:#fff;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .thumb img{
+    display:block;
+    width:100%;height:100%;
+    object-fit:cover;
+  }
+  .thumb .chip{
+    position:absolute;
+    left:12px;top:12px;
+    padding:6px 11px;
+    border-radius:999px;
+    background:rgba(15,30,46,.86);
+    color:var(--gold-soft);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.02em;
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+  }
+
+  .body{padding:16px 16px 14px}
+  .title{
+    margin:0 0 8px;
+    font-size:20px;
+    line-height:1.3;
+    font-weight:800;
+    letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .price{
+    margin:0 0 4px;
+    font-size:23px;
+    line-height:1.25;
+    font-weight:900;
+    letter-spacing:-.02em;
+    color:var(--navy);
+  }
+  .price .won{color:#c27a00}
+  .sub{
+    margin:0;
+    font-size:13.5px;
+    line-height:1.5;
+    color:var(--muted);
+    font-weight:500;
+  }
+  .cta{
+    margin-top:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    padding:14px 12px;
+    border-radius:14px;
+    background:var(--navy);
+    color:#fff;
+    font-size:15.5px;
+    font-weight:800;
+    letter-spacing:-.01em;
+  }
+  .cta .arrow{
+    display:inline-block;
+    color:var(--gold);
+    font-weight:900;
+    transition:transform .18s ease;
+  }
+  .deal:hover .cta .arrow{transform:translateX(3px)}
+
+  /* Footer */
+  footer{
+    margin-top:24px;
+    padding:18px 6px 0;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  footer .disclosure{
+    margin:0 0 8px;
+    font-size:12.5px;
+    line-height:1.55;
+    color:#4a5561;
+    font-weight:600;
+  }
+  footer .note{
+    margin:0 0 10px;
+    font-size:11.5px;
+    line-height:1.5;
+    color:#8a939c;
+  }
+  footer .mark{
+    font-size:11px;
+    letter-spacing:.12em;
+    color:#9aa2aa;
+    font-weight:700;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .deal,.cta .arrow{transition:none}
+  }
+  @media (min-width:520px){
+    .wrap{padding-left:0;padding-right:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="dot" aria-hidden="true"></span>PICKDEAL · 픽딜</div>
+  <h1>픽딜 <span class="en">PickDeal</span></h1>
+  <p>오늘의 여행 · 생활 실속 특가 모음</p>
+  <div class="header-rule" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+
+  <a class="deal" href="https://link.coupang.com/a/jLCyKUJ6Gq" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="속초 금호설악리조트 — 겨울방학 1박 85,530원~, 쿠팡에서 확인하기(새 창)">
+    <div class="thumb">
+      <span class="chip">여행 · 숙소 특가</span>
+      <img src="assets/travel.jpg" width="1200" height="750" alt="속초 금호설악리조트 외관 전경" fetchpriority="high">
+    </div>
+    <div class="body">
+      <h2 class="title">속초 금호설악리조트</h2>
+      <p class="price">겨울방학 1박 85,530원~</p>
+      <p class="sub">와우회원 기준 · 최대 8인 스위트 디럭스 · 온천 사우나 패키지</p>
+      <div class="cta">쿠팡에서 최저가 확인하기 <span class="arrow" aria-hidden="true">→</span></div>
+    </div>
+  </a>
+
+  <a class="deal" href="https://link.coupang.com/a/jLCANkSmyG" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="홈플래닛 초음파 가습기 4L — 21,780원~, 쿠팡에서 확인하기(새 창)">
+    <div class="thumb">
+      <span class="chip">생활가전 특가</span>
+      <img src="assets/humidifier.jpg" width="1200" height="750" alt="홈플래닛 초음파 가습기 4L" loading="lazy">
+    </div>
+    <div class="body">
+      <h2 class="title">홈플래닛 초음파 가습기 4L</h2>
+      <p class="price">21,780원~</p>
+      <p class="sub">와우회원 · 후기 5.2만 · 상부급수 · 최대 16시간</p>
+      <div class="cta">쿠팡에서 최저가 확인하기 <span class="arrow" aria-hidden="true">→</span></div>
+    </div>
+  </a>
+
+  <footer>
+    <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="note">가격·구성은 2026.12.25 확인 기준이며 판매처 사정에 따라 달라질 수 있어요.</p>
+    <div class="mark">PICKDEAL · 픽딜</div>
+  </footer>
+
+</main>
+</body>
+</html>
