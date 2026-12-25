@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>픽딜 | 오늘의 특가 모음</title>
-<meta name="description" content="픽딜(PickDeal)이 직접 골라 담은 오늘의 여행·생활 실속 특가 모음. 속초 금호설악리조트, 홈플래닛 초음파 가습기 4L.">
+<meta name="description" content="픽딜(PickDeal)이 직접 골라 담은 오늘의 여행·생활 실속 특가 모음. 번호(01, 02)나 상품명으로 바로 찾아보세요. 속초 금호설악리조트, 홈플래닛 초음파 가습기 4L.">
 <meta name="theme-color" content="#0f1e2e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="픽딜 PickDeal | 오늘의 특가 모음">
-<meta property="og:description" content="오늘의 여행 · 생활 실속 특가 모음">
+<meta property="og:description" content="번호(01, 02)나 상품명으로 찾는 오늘의 여행 · 생활 실속 특가 모음">
 <meta property="og:url" content="https://pitchlink-kr.github.io/pickdeal-links/">
 <meta property="og:image" content="https://pitchlink-kr.github.io/pickdeal-links/assets/travel.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,6 +28,7 @@
     --radius:22px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
   html,body{margin:0;padding:0}
   body{
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
@@ -96,9 +97,95 @@
     height:3px;width:44px;border-radius:3px;background:var(--gold);
   }
 
-  main{padding-top:18px}
+  main{padding-top:0}
 
-  /* Card */
+  /* Search + category tabs (sticky) */
+  .search-panel{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--cream);
+    padding:14px 0 10px;
+    margin:0 0 4px;
+    box-shadow:0 10px 14px -14px rgba(19,34,51,.28);
+  }
+  .search-box{position:relative}
+  .search-box .ico{
+    position:absolute;
+    left:14px;top:50%;
+    width:20px;height:20px;
+    transform:translateY(-50%);
+    color:#7d8894;
+    pointer-events:none;
+  }
+  .search-box input{
+    width:100%;
+    height:50px;
+    padding:0 14px 0 43px;
+    border-radius:15px;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    color:var(--ink);
+    font-family:inherit;
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:-.01em;
+    box-shadow:0 6px 16px rgba(19,34,51,.06);
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .search-box input::placeholder{color:#8b96a1;font-weight:500}
+  .search-box input:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(242,179,61,.28);
+  }
+  .tabs{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    color:var(--ink);
+    font-family:inherit;
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    line-height:1.2;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .tab.is-active{
+    background:var(--navy);
+    color:#fff;
+    border-color:var(--navy);
+    box-shadow:0 4px 10px rgba(15,30,46,.18);
+  }
+  .tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .result-info{
+    margin:0 2px 10px;
+    font-size:12.5px;
+    font-weight:600;
+    color:#6b7683;
+  }
+  .result-info b{color:var(--navy);font-weight:800}
+
+  /* Card list */
+  #dealList{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
   .deal{
     display:block;
     text-decoration:none;
@@ -109,8 +196,12 @@
     overflow:hidden;
     box-shadow:0 8px 22px rgba(19,34,51,.08);
     transition:transform .18s ease, box-shadow .18s ease;
+    animation:dealIn .22s ease;
   }
-  .deal + .deal{margin-top:16px}
+  @keyframes dealIn{
+    from{opacity:0;transform:translateY(6px)}
+    to{opacity:1;transform:none}
+  }
   .deal:active{transform:scale(.985);box-shadow:0 4px 12px rgba(19,34,51,.12)}
   @media (hover:hover){
     .deal:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(19,34,51,.14)}
@@ -129,9 +220,37 @@
     width:100%;height:100%;
     object-fit:cover;
   }
-  .thumb .chip{
+  .num-badge{
     position:absolute;
     left:12px;top:12px;
+    z-index:2;
+    display:inline-flex;
+    align-items:baseline;
+    justify-content:center;
+    gap:3px;
+    min-width:52px;
+    padding:7px 11px 8px;
+    border-radius:12px;
+    background:var(--gold);
+    color:var(--navy);
+    font-size:21px;
+    font-weight:900;
+    line-height:1;
+    letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+    box-shadow:0 5px 14px rgba(15,30,46,.30), inset 0 -2px 0 rgba(0,0,0,.10);
+  }
+  .num-badge::before{
+    content:"NO.";
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:.06em;
+    opacity:.72;
+  }
+  .thumb .chip{
+    position:absolute;
+    right:12px;top:12px;
+    z-index:2;
     padding:6px 11px;
     border-radius:999px;
     background:rgba(15,30,46,.86);
@@ -191,6 +310,33 @@
   }
   .deal:hover .cta .arrow{transform:translateX(3px)}
 
+  /* No results */
+  .empty{
+    margin-top:6px;
+    padding:34px 18px 30px;
+    text-align:center;
+    background:var(--card);
+    border:1.5px dashed var(--line);
+    border-radius:var(--radius);
+  }
+  .empty .emoji{display:block;font-size:30px;line-height:1;margin-bottom:10px}
+  .empty h2{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .empty p{margin:0 0 18px;font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:500}
+  .empty-btn{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:14px;
+    border:0;
+    background:var(--navy);
+    color:#fff;
+    font-family:inherit;
+    font-size:14.5px;
+    font-weight:800;
+    letter-spacing:-.01em;
+    cursor:pointer;
+  }
+  .empty-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
   /* Footer */
   footer{
     margin-top:24px;
@@ -219,7 +365,8 @@
   }
 
   @media (prefers-reduced-motion: reduce){
-    .deal,.cta .arrow{transition:none}
+    .deal,.cta .arrow,.tab{transition:none}
+    .deal{animation:none}
   }
   @media (min-width:520px){
     .wrap{padding-left:0;padding-right:0}
@@ -237,31 +384,64 @@
 
 <main class="wrap">
 
-  <a class="deal" href="https://link.coupang.com/a/jLCyKUJ6Gq" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="속초 금호설악리조트 — 겨울방학 1박 85,530원~, 쿠팡에서 확인하기(새 창)">
-    <div class="thumb">
-      <span class="chip">여행 · 숙소 특가</span>
-      <img src="assets/travel.jpg" width="1200" height="750" alt="속초 금호설악리조트 외관 전경" fetchpriority="high">
+  <section class="search-panel" aria-label="상품 검색 및 카테고리">
+    <div class="search-box">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input id="searchInput" type="search" placeholder="번호(예: 01) 또는 상품명 검색..." aria-label="번호 또는 상품명 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
     </div>
-    <div class="body">
-      <h2 class="title">속초 금호설악리조트</h2>
-      <p class="price">겨울방학 1박 85,530원~</p>
-      <p class="sub">와우회원 기준 · 최대 8인 스위트 디럭스 · 온천 사우나 패키지</p>
-      <div class="cta">쿠팡에서 최저가 확인하기 <span class="arrow" aria-hidden="true">→</span></div>
+    <div class="tabs" role="tablist" aria-label="카테고리">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-cat="all">전체</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-cat="travel">숙소·여행</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-cat="living">생활·가전</button>
     </div>
-  </a>
+  </section>
 
-  <a class="deal" href="https://link.coupang.com/a/jLCANkSmyG" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="홈플래닛 초음파 가습기 4L — 21,780원~, 쿠팡에서 확인하기(새 창)">
-    <div class="thumb">
-      <span class="chip">생활가전 특가</span>
-      <img src="assets/humidifier.jpg" width="1200" height="750" alt="홈플래닛 초음파 가습기 4L" loading="lazy">
-    </div>
-    <div class="body">
-      <h2 class="title">홈플래닛 초음파 가습기 4L</h2>
-      <p class="price">21,780원~</p>
-      <p class="sub">와우회원 · 후기 5.2만 · 상부급수 · 최대 16시간</p>
-      <div class="cta">쿠팡에서 최저가 확인하기 <span class="arrow" aria-hidden="true">→</span></div>
-    </div>
-  </a>
+  <p class="result-info" id="resultInfo" aria-live="polite">전체 상품 · 2개</p>
+
+  <div id="dealList">
+
+    <a class="deal" href="https://link.coupang.com/a/jLCyKUJ6Gq" target="_blank" rel="sponsored nofollow noopener noreferrer"
+       data-no="01" data-cat="travel"
+       data-keywords="속초 금호설악리조트 설악산 강원도 여행 숙소 리조트 호텔 온천 사우나 패키지 스위트 겨울방학 와우회원"
+       aria-label="01번 속초 금호설악리조트 — 겨울방학 1박 85,530원~, 쿠팡에서 확인하기(새 창)">
+      <div class="thumb">
+        <span class="num-badge" aria-hidden="true">01</span>
+        <span class="chip">숙소·여행</span>
+        <img src="assets/travel.jpg" width="1200" height="750" alt="속초 금호설악리조트 외관 전경" fetchpriority="high">
+      </div>
+      <div class="body">
+        <h2 class="title">속초 금호설악리조트</h2>
+        <p class="price">겨울방학 1박 85,530원~</p>
+        <p class="sub">와우회원 기준 · 최대 8인 스위트 디럭스 · 온천 사우나 패키지</p>
+        <div class="cta">쿠팡에서 최저가 확인하기 <span class="arrow" aria-hidden="true">→</span></div>
+      </div>
+    </a>
+
+    <a class="deal" href="https://link.coupang.com/a/jLCANkSmyG" target="_blank" rel="sponsored nofollow noopener noreferrer"
+       data-no="02" data-cat="living"
+       data-keywords="홈플래닛 초음파 가습기 4L 생활가전 생활 가전 가습기 초음파 가습 홈플래닛 건조 실내"
+       aria-label="02번 홈플래닛 초음파 가습기 4L — 21,780원~, 쿠팡에서 확인하기(새 창)">
+      <div class="thumb">
+        <span class="num-badge" aria-hidden="true">02</span>
+        <span class="chip">생활·가전</span>
+        <img src="assets/humidifier.jpg" width="1200" height="750" alt="홈플래닛 초음파 가습기 4L" loading="lazy">
+      </div>
+      <div class="body">
+        <h2 class="title">홈플래닛 초음파 가습기 4L</h2>
+        <p class="price">21,780원~</p>
+        <p class="sub">와우회원 · 후기 5.2만 · 상부급수 · 최대 16시간</p>
+        <div class="cta">쿠팡에서 최저가 확인하기 <span class="arrow" aria-hidden="true">→</span></div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="empty" id="emptyState" hidden>
+    <span class="emoji" aria-hidden="true">🔍</span>
+    <h2>검색 결과가 없어요</h2>
+    <p id="emptyDesc">번호나 상품명을 다시 확인해 주세요.</p>
+    <button class="empty-btn" id="resetBtn" type="button">전체 보기</button>
+  </div>
 
   <footer>
     <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -270,5 +450,113 @@
   </footer>
 
 </main>
+
+<script>
+(function(){
+  var input = document.getElementById('searchInput');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#dealList .deal'));
+  var list = document.getElementById('dealList');
+  var empty = document.getElementById('emptyState');
+  var emptyDesc = document.getElementById('emptyDesc');
+  var resultInfo = document.getElementById('resultInfo');
+  var resetBtn = document.getElementById('resetBtn');
+  var currentCat = 'all';
+  var catLabel = {all:'전체', travel:'숙소·여행', living:'생활·가전'};
+
+  function norm(s){
+    return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function parseTokens(q){
+    return norm(q).split(' ').map(function(t){
+      return t.replace(/^#/, '').replace(/번$/, '');
+    }).filter(Boolean);
+  }
+  function isNum(t){
+    return /^[0-9]+$/.test(t);
+  }
+  function haystack(card){
+    if (card._hay === undefined){
+      var extra = card.getAttribute('data-keywords') || '';
+      card._hay = norm(card.getAttribute('data-no') + ' ' + card.textContent + ' ' + extra);
+    }
+    return card._hay;
+  }
+  function matches(card, tokens){
+    var no = card.getAttribute('data-no') || '';
+    var cat = card.getAttribute('data-cat') || '';
+    if (currentCat !== 'all' && cat !== currentCat) return false;
+    if (!tokens.length) return true;
+    var hay = haystack(card);
+    for (var i = 0; i < tokens.length; i++){
+      var t = tokens[i];
+      if (isNum(t)){
+        var sameNum = String(parseInt(no, 10)) === String(parseInt(t, 10));
+        var startsWith = no.indexOf(t) === 0;
+        if (!sameNum && !startsWith) return false;
+      } else if (hay.indexOf(t) === -1){
+        return false;
+      }
+    }
+    return true;
+  }
+  function setActiveTab(){
+    tabs.forEach(function(tab){
+      var on = tab.getAttribute('data-cat') === currentCat;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function apply(){
+    var raw = input.value;
+    var tokens = parseTokens(raw);
+    var shown = 0;
+    cards.forEach(function(card){
+      var ok = matches(card, tokens);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    var searching = tokens.length > 0;
+    list.hidden = shown === 0;
+    empty.hidden = shown !== 0;
+
+    if (shown === 0){
+      emptyDesc.textContent = searching
+        ? '‘' + raw.trim() + '’에 맞는 상품이 없어요. 번호나 상품명을 다시 확인해 주세요.'
+        : catLabel[currentCat] + ' 카테고리에 아직 상품이 없어요.';
+    }
+
+    var parts = [];
+    if (currentCat !== 'all') parts.push(catLabel[currentCat]);
+    if (searching) parts.push('‘' + raw.trim() + '’ 검색');
+    var prefix = parts.length ? parts.join(' · ') : '전체 상품';
+    resultInfo.innerHTML = '';
+    resultInfo.appendChild(document.createTextNode(prefix + ' · '));
+    var b = document.createElement('b');
+    b.textContent = shown + '개';
+    resultInfo.appendChild(b);
+  }
+  function resetAll(){
+    input.value = '';
+    currentCat = 'all';
+    setActiveTab();
+    apply();
+  }
+
+  input.addEventListener('input', apply);
+  input.addEventListener('search', apply);
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      currentCat = tab.getAttribute('data-cat');
+      setActiveTab();
+      apply();
+    });
+  });
+
+  resetBtn.addEventListener('click', resetAll);
+  apply();
+})();
+</script>
 </body>
 </html>
